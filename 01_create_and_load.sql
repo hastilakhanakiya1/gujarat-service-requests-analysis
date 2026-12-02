@@ -1,6 +1,6 @@
 -- 01_create_and_load.sql
 -- Creates the service_requests table and loads the synthetic CSV (PostgreSQL).
--- Run from the repo root:  psql -d <your_db> -f sql/01_create_and_load.sql
+-- Run from the repo root:  psql -d <your_db> -f 01_create_and_load.sql
 
 DROP TABLE IF EXISTS service_requests;
 
@@ -18,6 +18,6 @@ CREATE TABLE service_requests (
     data_origin           VARCHAR(50)
 );
 
-\copy service_requests FROM 'data/service_requests_synthetic.csv' WITH (FORMAT csv, HEADER true);
+\copy service_requests FROM 'service_requests_synthetic.csv' WITH (FORMAT csv, HEADER true);
 
 SELECT COUNT(*) AS rows_loaded FROM service_requests;

@@ -1,9 +1,9 @@
 """
 Gujarat service requests analysis (synthetic data).
 Reproduces the SQL findings in pandas, exports Power BI-ready summary tables,
-and saves charts to outputs/.
+and saves charts next to this script.
 
-Run from the repo root:  python python/analysis.py
+Run from the repo root:  python analysis.py
 """
 from pathlib import Path
 import pandas as pd
@@ -11,13 +11,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs"
-OUT.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT
 PERIOD_START = pd.Timestamp("2026-01-05")
 PERIOD_END = pd.Timestamp("2026-03-01 23:59:59")
 
-df = pd.read_csv(ROOT / "data" / "service_requests_synthetic.csv",
+df = pd.read_csv(ROOT / "service_requests_synthetic.csv",
                  parse_dates=["created_at_ist", "closed_at_ist"])
 df["unresolved"] = df["status_at_period_end"] != "Closed"
 df["week_no"] = (df["created_at_ist"] - PERIOD_START).dt.days // 7 + 1

@@ -1,4 +1,4 @@
-# Gujarat Service Requests Analysis 
+# Gujarat Service Requests Analysis (Synthetic Data)
 
 An end-to-end SQL and Python analysis of 1,500 public service requests across 5 Gujarat cities over 8 weeks (Jan 5 – Mar 1, 2026). The goal: validate the data, then find where the backlog sits, which categories resolve slowest, and how cities compare.
 
@@ -27,27 +27,27 @@ Six validation checks ran before any reporting: duplicate IDs, closed requests m
 - Review Surat's closure process to understand its higher unresolved rate.
 
 ## Charts
-![Backlog by category](outputs/backlog_by_category.png)
-![Weekly volume](outputs/weekly_volume.png)
+![Backlog by category](backlog_by_category.png)
+![Weekly volume](weekly_volume.png)
 
-## Repository structure
-```
-data/service_requests_synthetic.csv   Raw synthetic data
-sql/01_create_and_load.sql            Table creation and CSV load
-sql/02_data_quality_checks.sql        Six validation checks
-sql/03_analysis.sql                   Weekly trend, category backlog, city comparison, aging, week-over-week change
-python/analysis.py                    Reproduces findings in pandas, exports summary tables and charts
-outputs/                              Summary CSVs (Power BI-ready) and charts
-```
+## Files
+| File | Purpose |
+|---|---|
+| `service_requests_synthetic.csv` | Raw synthetic data |
+| `01_create_and_load.sql` | Table creation and CSV load |
+| `02_data_quality_checks.sql` | Six validation checks |
+| `03_analysis.sql` | Weekly trend, category backlog, city comparison, aging, week-over-week change |
+| `analysis.py` | Reproduces findings in pandas, exports summary tables and charts |
+| `*.csv` summaries, `*.png` charts | Power BI-ready outputs |
 
 ## How to run
 ```bash
-psql -d <your_db> -f sql/01_create_and_load.sql
-psql -d <your_db> -f sql/02_data_quality_checks.sql
-psql -d <your_db> -f sql/03_analysis.sql
+psql -d <your_db> -f 01_create_and_load.sql
+psql -d <your_db> -f 02_data_quality_checks.sql
+psql -d <your_db> -f 03_analysis.sql
 
 pip install -r requirements.txt
-python python/analysis.py
+python analysis.py
 ```
 
 ## Limitations
