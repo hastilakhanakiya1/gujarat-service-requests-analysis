@@ -1,0 +1,8 @@
+service_category,unresolved,older_than_14_days,median_age_days
+Road maintenance,55,14,7.0
+Waste collection,41,14,4.0
+Sewer and drainage,28,12,7.5
+Public park maintenance,17,10,26.0
+Streetlight maintenance,26,10,4.0
+Water supply,28,10,5.0
+Stray animal complaint,13,3,4.0

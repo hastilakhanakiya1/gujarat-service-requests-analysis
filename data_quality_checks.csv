@@ -1,0 +1,6 @@
+check,exceptions
+Duplicate request IDs,0
+Closed requests missing a closure date,0
+Open / in-progress requests with a closure date,0
+Closure date before creation date,0
+Resolution hours not matching timestamps,0
