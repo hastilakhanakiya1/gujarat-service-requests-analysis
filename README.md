@@ -1,4 +1,4 @@
-# Gujarat Service Requests Analysis (Synthetic Data)
+# Gujarat Service Requests Analysis 
 
 An end-to-end SQL and Python analysis of 1,500 public service requests across 5 Gujarat cities over 8 weeks (Jan 5 – Mar 1, 2026). The goal: validate the data, then find where the backlog sits, which categories resolve slowest, and how cities compare.
 
